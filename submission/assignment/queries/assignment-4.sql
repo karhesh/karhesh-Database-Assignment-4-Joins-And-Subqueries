@@ -150,3 +150,31 @@ left join [academic].[Courses] as Courses
 on Courses.Id = Sections.CourseId
 order by Instructor.HireDate ASC, Instructor ASC
 
+-- Task 11
+select
+        Student.StudentNumber as StudentNo,
+        concat(Users.FirstName, ' ', Users.LastName),
+        Courses.Code as Code,
+        Courses.Title as Course,
+        Sections.SectionCode as Section,
+        Courses.PassingScore as PassMark,
+        Enrollments.FinalScore as Score,
+        (Enrollments.FinalScore - Courses.PassingScore) as Difference,
+        (
+        case
+        when Enrollments.FinalScore >= Courses.PassingScore then N'Passed'
+        when Enrollments.FinalScore < Courses.PassingScore then N'Failed'
+        else N'Pending'
+        end
+        ) as Result
+from [identity].[StudentProfiles] as Student
+inner join [identity].[Users] as Users
+on Users.Id = Student.UserId
+inner join [delivery].[Enrollments] as Enrollments
+on Enrollments.StudentId = Student.Id
+inner join [delivery].[Sections] as Sections
+on Sections.Id = Enrollments.SectionId
+inner join [academic].[Courses] as Courses
+on Courses.Id  = Sections.CourseId
+order by Course ASC, Score DESC 
+
