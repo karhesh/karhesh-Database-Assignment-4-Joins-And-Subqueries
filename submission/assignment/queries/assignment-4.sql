@@ -89,3 +89,20 @@ on Terms.Id = Sections.TermId
 where Courses.IsActive = 1
 order by Terms.StartDate DESC, Section ASC
 
+-- Task 08
+select
+        StudentProfiles.StudentNumber as StudentNo,
+        concat(Users.FirstName, ' ', Users.LastName) as FullName,
+        Sections.SectionCode as Section,
+        convert(char(16), Enrollments.EnrolledAtUtc, 120) as EnrolledAtUtc,
+        Enrollments.FinalScore as FinalScore,
+        coalesce(Enrollments.FinalGrade, N'Pending') as Grade
+from [identity].[StudentProfiles] as StudentProfiles
+inner join [identity].[Users] as Users
+on Users.Id = StudentProfiles.UserId
+left join [delivery].[Enrollments] as Enrollments
+on Enrollments.StudentId = StudentProfiles.Id
+inner join [delivery].[Sections] as Sections
+on Sections.Id = Enrollments.SectionId
+order by Enrollments.FinalScore DESC, StudentProfiles.StudentNumber ASC;
+
