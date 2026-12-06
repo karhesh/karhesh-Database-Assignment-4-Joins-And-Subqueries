@@ -106,3 +106,24 @@ inner join [delivery].[Sections] as Sections
 on Sections.Id = Enrollments.SectionId
 order by Enrollments.FinalScore DESC, StudentProfiles.StudentNumber ASC;
 
+-- Task 09
+select
+        Courses.Title as Course,
+        Modules.Title as Module,
+        Lessons.Title as Lesson,
+        coalesce(Lessons.EstimatedMinutes, 0) as Minutes,
+        (
+        case
+        when Lessons.IsPublished = 1 then N'Ready'
+        when Lessons.IsPublished = 0 then N'Draft'
+        when Modules.Title is null then N'Module Missing'
+        when Lessons.Title is null then N'Lesson Missing'
+        end
+        ) as Status
+from [academic].[Courses] as Courses
+left join [content].[CourseModules] as Modules
+on Modules.CourseId = Courses.Id
+left join [content].[Lessons] as Lessons
+on Lessons.ModuleId = Modules.Id
+order by Courses.Title ASC, Modules.SortOrder ASC, Lessons.SortOrder ASC
+
