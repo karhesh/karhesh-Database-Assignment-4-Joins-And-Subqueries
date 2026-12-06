@@ -307,3 +307,23 @@ where Courses.IsActive = 1
   )
 order by Department asc, Course asc, Code asc;
 
+-- Task 19
+select Departments.Name as Department,
+       count(*) as GradedCourses,
+       cast(avg(CourseAverages.CourseAverage) as decimal(5, 2)) as DepartmentAverage
+from (
+    select Courses.DepartmentId,
+           avg(Enrollments.FinalScore) as CourseAverage
+    from [academic].[Courses] as Courses
+    inner join [delivery].[Sections] as Sections
+        on Sections.CourseId = Courses.Id
+    inner join [delivery].[Enrollments] as Enrollments
+        on Enrollments.SectionId = Sections.Id
+    where Enrollments.FinalScore is not null
+    group by Courses.Id, Courses.DepartmentId
+) as CourseAverages
+inner join [academic].[Departments] as Departments
+    on Departments.Id = CourseAverages.DepartmentId
+group by Departments.Id, Departments.Name
+order by DepartmentAverage desc, Department asc;
+
