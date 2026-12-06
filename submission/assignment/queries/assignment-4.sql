@@ -327,3 +327,30 @@ inner join [academic].[Departments] as Departments
 group by Departments.Id, Departments.Name
 order by DepartmentAverage desc, Department asc;
 
+-- Task 20
+set statistics io on;
+set statistics time on;
+
+-- Developer A
+select distinct
+       s.Id,
+       s.StudentNumber
+from [identity].StudentProfiles as s
+inner join delivery.Enrollments as e
+    on e.StudentId = s.Id
+order by s.StudentNumber, s.Id;
+
+-- Developer B
+select
+       s.Id,
+       s.StudentNumber
+from [identity].StudentProfiles as s
+where exists (
+    select 1
+    from delivery.Enrollments as e
+    where e.StudentId = s.Id
+)
+order by s.StudentNumber, s.Id;
+
+set statistics io off;
+set statistics time off;
