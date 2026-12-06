@@ -201,3 +201,24 @@ group by Sections.Id, Courses.Title, Sections.SectionCode, Sections.Capacity
 having count(distinct Enrollments.StudentId) >= 20
 order by OccupancyPercent desc, Section asc;
 
+-- Task 13
+select Courses.Code as Code,
+       Courses.Title as Course,
+       count(*) as Graded,
+       max(Enrollments.FinalScore) as Highest,
+       min(Enrollments.FinalScore) as Lowest,
+       cast(avg(Enrollments.FinalScore) as decimal(5, 2)) as Average,
+       sum(case when Enrollments.FinalScore >= Courses.PassingScore then 1 else 0 end) as Passed,
+       sum(case when Enrollments.FinalScore < Courses.PassingScore then 1 else 0 end) as Failed
+from [academic].[Courses] as Courses
+inner join [delivery].[Sections] as Sections
+    on Sections.CourseId = Courses.Id
+inner join [delivery].[Enrollments] as Enrollments
+    on Enrollments.SectionId = Sections.Id
+where Courses.IsActive = 1
+  and Enrollments.FinalScore is not null
+group by Courses.Id, Courses.Code, Courses.Title
+having count(*) >= 10
+   and avg(Enrollments.FinalScore) >= 85
+order by Average desc, Code asc;
+
