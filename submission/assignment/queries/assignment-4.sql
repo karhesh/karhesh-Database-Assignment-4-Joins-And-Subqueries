@@ -45,3 +45,17 @@ where Courses.IsActive = 1
   and Modules.CourseId is null
 order by Courses.CreditHours DESC, Courses.Title ASC;
 
+-- Task 05
+select StudentProfiles.StudentNumber as StudentNo,
+       Invoices.InvoiceNumber as Invoice,
+       Invoices.TotalAmount as Total,
+       Invoices.PaidAmount as Paid,
+       (TotalAmount - PaidAmount) as Remaining,
+       convert(char(16), Invoices.DueAtUtc, 120) as DueUTC,
+       datediff(day, DueAtUtc, GETUTCDATE()) as DaysUntilDue
+from [identity].[StudentProfiles] as StudentProfiles
+inner join [finance].[Invoices] as Invoices
+    on Invoices.StudentId = StudentProfiles.Id
+where TotalAmount > PaidAmount
+order by Remaining DESC, Invoice ASC
+
