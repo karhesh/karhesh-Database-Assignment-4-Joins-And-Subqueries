@@ -33,3 +33,15 @@ left join [identity].[Users] as Users
 on Users.Id = StudentProfiles.UserId
 order by StudentProfiles.AdmissionDate DESC, StudentProfiles.StudentNumber ASC;
 
+-- Task 04
+select Courses.Code as Code,
+       Courses.Title as Course,
+       Courses.CreditHours as CreditHours,
+       Courses.Price as Price
+from [academic].[Courses] as Courses
+left join [content].[CourseModules] as Modules
+    on Modules.CourseId = Courses.Id
+where Courses.IsActive = 1
+  and Modules.CourseId is null
+order by Courses.CreditHours DESC, Courses.Title ASC;
+
