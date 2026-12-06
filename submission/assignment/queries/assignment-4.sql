@@ -178,3 +178,26 @@ inner join [academic].[Courses] as Courses
 on Courses.Id  = Sections.CourseId
 order by Course ASC, Score DESC 
 
+-- Task 12
+select Courses.Title as Course,
+       Sections.SectionCode as Section,
+       Sections.Capacity as Capacity,
+       count(distinct Enrollments.StudentId) as SeatsTaken,
+       Sections.Capacity - count(distinct Enrollments.StudentId) as SeatsLeft,
+       cast(
+           100.0 * count(distinct Enrollments.StudentId) / nullif(Sections.Capacity, 0)
+           as decimal(10, 2)
+       ) as OccupancyPercent
+from [delivery].[Sections] as Sections
+inner join [academic].[Courses] as Courses
+    on Courses.Id = Sections.CourseId
+inner join [delivery].[Enrollments] as Enrollments
+    on Enrollments.SectionId = Sections.Id
+inner join [ref].[EnrollmentStatuses] as EnrollmentStatuses
+    on EnrollmentStatuses.Id = Enrollments.EnrollmentStatusId
+where Courses.IsActive = 1
+  and EnrollmentStatuses.CountsTowardCapacity = 1
+group by Sections.Id, Courses.Title, Sections.SectionCode, Sections.Capacity
+having count(distinct Enrollments.StudentId) >= 20
+order by OccupancyPercent desc, Section asc;
+
