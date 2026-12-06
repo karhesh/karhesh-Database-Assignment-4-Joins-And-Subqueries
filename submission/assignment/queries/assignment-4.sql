@@ -20,3 +20,16 @@ left join [academic].[Courses] as Courses
 on Courses.DepartmentId = Departments.Id
 order by Departments.Name ASC, Courses.Title ASC;
 
+-- Task 03
+select StudentProfiles.StudentNumber,
+       concat(Users.FirstName,' ', Users.LastName) as FullName,
+       Users.Email,
+       coalesce(Users.PhoneNumber, N'Not Provided'),
+       StudentProfiles.AdmissionDate as Admitted,
+       datediff(day, AdmissionDate, getutcdate()) as DaysSinceAdmission,
+       StudentProfiles.CurrentGpa
+from [identity].[StudentProfiles] as StudentProfiles
+left join [identity].[Users] as Users
+on Users.Id = StudentProfiles.UserId
+order by StudentProfiles.AdmissionDate DESC, StudentProfiles.StudentNumber ASC;
+
