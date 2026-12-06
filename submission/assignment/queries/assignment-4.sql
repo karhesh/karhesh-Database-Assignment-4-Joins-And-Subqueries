@@ -10,3 +10,13 @@ on Departments.Id = Courses.DepartmentId
 where Courses.IsActive = 1
 order by Courses.Price DESC, Courses.Code ASC;
 
+-- Task 02
+select Departments.Code as DepartmentCode,
+       Departments.Name as DepartmentName,
+       Courses.Code as CourseCode,
+       coalesce(Courses.Title, N'No Courses Available') as CourseTitle
+from [academic].[Departments] as Departments
+left join [academic].[Courses] as Courses
+on Courses.DepartmentId = Departments.Id
+order by Departments.Name ASC, Courses.Title ASC;
+
