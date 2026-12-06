@@ -252,3 +252,20 @@ where Courses.IsActive = 1
   )
 order by Courses.Price desc, Courses.Code asc;
 
+-- Task 16
+select Courses.Code as Code,
+       Courses.Title as Course,
+       Courses.CreditHours as CreditHours,
+       Courses.Price as Price
+from [academic].[Courses] as Courses
+where Courses.IsActive = 1
+  and Courses.CreditHours in (
+      select distinct top (2) OpenCourses.CreditHours
+      from [academic].[Courses] as OpenCourses
+      where OpenCourses.IsActive = 1
+      order by OpenCourses.CreditHours desc
+  )
+order by Courses.CreditHours desc,
+         Courses.Price desc,
+         Courses.Code asc;
+
