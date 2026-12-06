@@ -74,3 +74,18 @@ left join [finance].[Payments] as Payments
     and Payments.Amount >= 500
 order by Invoice ASC, PaidAtUtc DESC
 
+-- Task 07
+select
+        Courses.Title as Course,
+        concat(Courses.Code,'-',Sections.SectionCode) as Section,
+        Terms.Name as Term,
+        Sections.Capacity as Seats,
+        datediff(day, Terms.StartDate, Terms.EndDate) as TermLengthDays
+from [academic].[Courses] as Courses
+inner join [delivery].[Sections] as Sections
+on Sections.CourseId = Courses.Id
+inner join [delivery].[AcademicTerms] as Terms
+on Terms.Id = Sections.TermId
+where Courses.IsActive = 1
+order by Terms.StartDate DESC, Section ASC
+
