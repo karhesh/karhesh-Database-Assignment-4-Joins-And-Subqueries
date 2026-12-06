@@ -127,3 +127,26 @@ left join [content].[Lessons] as Lessons
 on Lessons.ModuleId = Modules.Id
 order by Courses.Title ASC, Modules.SortOrder ASC, Lessons.SortOrder ASC
 
+-- Task 10
+select
+        Instructor.EmployeeNumber as EmployeeNo,
+        Concat(Users.FirstName, ' ', Users.LastName) as Instructor,
+        Instructor.AcademicTitle as Title,
+        Courses.Title as Course,
+        Sections.SectionCode as Section,
+        datediff(month, Instructor.HireDate, GETUTCDATE()) as MonthsOfService,
+        (case
+            when SectionInstructors.IsPrimary = 1 then N'Lead Instructor'
+            when SectionInstructors.IsPrimary = 0 then N'Supporting Instructor'
+        end) as Responsibility
+from [identity].[InstructorProfiles] as Instructor
+inner join [identity].[Users] as Users
+on Users.Id = Instructor.UserId
+left join [delivery].[SectionInstructors] as SectionInstructors
+on SectionInstructors.InstructorId = Instructor.Id
+left join [delivery].[Sections] as Sections
+on Sections.Id = SectionInstructors.SectionId
+left join [academic].[Courses] as Courses
+on Courses.Id = Sections.CourseId
+order by Instructor.HireDate ASC, Instructor ASC
+
