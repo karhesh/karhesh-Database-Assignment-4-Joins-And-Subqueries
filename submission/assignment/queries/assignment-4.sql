@@ -269,3 +269,24 @@ order by Courses.CreditHours desc,
          Courses.Price desc,
          Courses.Code asc;
 
+-- Task 17
+select Courses.Code as Code,
+       Courses.Title as Course,
+       Courses.CreditHours as CreditHours,
+       Courses.Price as Price
+from [academic].[Courses] as Courses
+where Courses.IsActive = 1
+  and Courses.Price = (
+      select max(LowerPricedCourses.Price)
+      from [academic].[Courses] as LowerPricedCourses
+      where LowerPricedCourses.IsActive = 1
+        and LowerPricedCourses.Price < (
+            select max(OpenCourses.Price)
+            from [academic].[Courses] as OpenCourses
+            where OpenCourses.IsActive = 1
+        )
+  )
+order by Courses.CreditHours desc,
+         Courses.Title asc,
+         Courses.Code asc;
+
