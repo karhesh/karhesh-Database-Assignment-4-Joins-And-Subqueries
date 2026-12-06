@@ -59,3 +59,18 @@ inner join [finance].[Invoices] as Invoices
 where TotalAmount > PaidAmount
 order by Remaining DESC, Invoice ASC
 
+-- Task 06
+select Invoices.InvoiceNumber as Invoice,
+       Invoices.TotalAmount as InvoiceTotal,
+       coalesce(Payments.Amount, 0.00) as Payment,
+       convert(char(16), Payments.PaidAtUtc, 120) as PaidAtUtc,
+       (case 
+       when Payments.Id is null then N'No Qualifying Payment'
+       else  N'Payment Recorded'
+       end) as Status
+from [finance].[Invoices] as Invoices
+left join [finance].[Payments] as Payments
+    on Payments.InvoiceId = Invoices.Id
+    and Payments.Amount >= 500
+order by Invoice ASC, PaidAtUtc DESC
+
