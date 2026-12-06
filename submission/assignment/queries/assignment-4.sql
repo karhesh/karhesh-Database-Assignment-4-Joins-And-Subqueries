@@ -222,3 +222,20 @@ having count(*) >= 10
    and avg(Enrollments.FinalScore) >= 85
 order by Average desc, Code asc;
 
+-- Task 14
+select year(Enrollments.EnrolledAtUtc) as Year,
+       month(Enrollments.EnrolledAtUtc) as MonthNo,
+       format(min(Enrollments.EnrolledAtUtc), 'MMMM', 'en-US') as Month,
+       count(*) as Enrollments,
+       count(distinct Enrollments.StudentId) as Students,
+       count(distinct Sections.CourseId) as Courses
+from [delivery].[Enrollments] as Enrollments
+inner join [delivery].[Sections] as Sections
+    on Sections.Id = Enrollments.SectionId
+where Enrollments.EnrolledAtUtc >= datefromparts(year(getutcdate()), 1, 1)
+  and Enrollments.EnrolledAtUtc < datefromparts(year(getutcdate()) + 1, 1, 1)
+group by year(Enrollments.EnrolledAtUtc),
+         month(Enrollments.EnrolledAtUtc)
+having count(*) >= 20
+order by Year asc, MonthNo asc;
+
