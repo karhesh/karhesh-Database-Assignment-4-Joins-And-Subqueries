@@ -239,3 +239,16 @@ group by year(Enrollments.EnrolledAtUtc),
 having count(*) >= 20
 order by Year asc, MonthNo asc;
 
+-- Task 15
+select Courses.Code as Code,
+       Courses.Title as Course,
+       Courses.Price as Price
+from [academic].[Courses] as Courses
+where Courses.IsActive = 1
+  and Courses.Price > (
+      select avg(OpenCourses.Price)
+      from [academic].[Courses] as OpenCourses
+      where OpenCourses.IsActive = 1
+  )
+order by Courses.Price desc, Courses.Code asc;
+
