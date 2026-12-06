@@ -290,3 +290,20 @@ order by Courses.CreditHours desc,
          Courses.Title asc,
          Courses.Code asc;
 
+-- Task 18
+select upper(Departments.Name) as Department,
+       Courses.Code as Code,
+       Courses.Title as Course,
+       Courses.Price as Price
+from [academic].[Courses] as Courses
+inner join [academic].[Departments] as Departments
+    on Departments.Id = Courses.DepartmentId
+where Courses.IsActive = 1
+  and Courses.Price = (
+      select max(DepartmentCourses.Price)
+      from [academic].[Courses] as DepartmentCourses
+      where DepartmentCourses.DepartmentId = Courses.DepartmentId
+        and DepartmentCourses.IsActive = 1
+  )
+order by Department asc, Course asc, Code asc;
+
